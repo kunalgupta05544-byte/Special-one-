@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Ananya ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            background: #fff0f5;
+        }
+
+
+        /* ================= WEBSITE ================= */
+
+        #websiteFrame {
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            border: none;
+
+            display: block;
+        }
+
+
+        /* ================= MUSIC ================= */
+
+        #birthdayMusic {
+            display: none;
+        }
+
+
+        .music-btn {
+
+            position: fixed;
+
+            top: 18px;
+            right: 18px;
+
+            width: 52px;
+            height: 52px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.90);
+
+            backdrop-filter:
+                blur(12px);
+
+            -webkit-backdrop-filter:
+                blur(12px);
+
+            box-shadow:
+                0 8px 25px
+                rgba(150,70,100,.20);
+
+            cursor: pointer;
+
+            font-size: 21px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            z-index: 999999;
+
+            transition: .3s;
+        }
+
+
+        .music-btn:hover {
+
+            transform:
+                scale(1.08);
+        }
+
+
+        .music-btn.playing {
+
+            animation:
+                musicPulse 1.2s infinite;
+        }
+
+
+        @keyframes musicPulse {
+
+            0%,
+            100% {
+
+                box-shadow:
+                    0 8px 25px
+                    rgba(150,70,100,.20);
+            }
+
+            50% {
+
+                box-shadow:
+                    0 8px 35px
+                    rgba(255,95,143,.50);
+            }
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            .music-btn {
+
+                width: 48px;
+                height: 48px;
+
+                top: 14px;
+                right: 14px;
+
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= MUSIC ================= -->
+
+    <audio
+        id="birthdayMusic"
+        loop
+        preload="auto">
+
+        <source
+            src="song.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button
+        class="music-btn"
+        id="musicBtn"
+        type="button"
+        title="Play Music">
+
+        🎵
+
+    </button>
+
+
+    <!-- ================= WEBSITE PAGES ================= -->
+
+    <iframe
+        id="websiteFrame"
+        src="welcome.html"
+        title="Birthday Website">
+    </iframe>
+
+
+    <script>
+
+
+        /* ==================================================
+           MUSIC
+        ================================================== */
+
+        const music =
+            document.getElementById(
+                "birthdayMusic"
+            );
+
+
+        const musicBtn =
+            document.getElementById(
+                "musicBtn"
+            );
+
+
+        musicBtn.addEventListener(
+            "click",
+            async function () {
+
+                try {
+
+                    if (music.paused) {
+
+                        await music.play();
+
+                        musicBtn.innerHTML =
+                            "🔊";
+
+                        musicBtn.classList.add(
+                            "playing"
+                        );
+
+                        musicBtn.title =
+                            "Pause Music";
+
+                    } else {
+
+                        music.pause();
+
+                        musicBtn.innerHTML =
+                            "🎵";
+
+                        musicBtn.classList.remove(
+                            "playing"
+                        );
+
+                        musicBtn.title =
+                            "Play Music";
+
+                    }
+
+                } catch (error) {
+
+                    alert(
+                        "Song play nahi ho paaya. Check karo ki song.mp3 same folder mein hai."
+                    );
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+</body>
+
+</html>
